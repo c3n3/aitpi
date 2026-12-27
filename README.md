@@ -171,3 +171,19 @@ aitpi.initInput("<path_to_json>/example_input.json")
 while (True):
     aitpi.takeInput(input())
 ```
+
+## Dispatch a registered command directly
+
+After calling `addRegistry`, you can send individual events without calling
+`initInput` or setting up a trigger. Use the exact ID and name in the registry.
+For example, the first command above has the string ID `"1"`:
+
+```python
+aitpi.router.addConsumer("1", watcher)
+aitpi.executeCommand("1", "command0")  # defaults to BUTTON_PRESS
+aitpi.executeCommand("1", "command0", aitpi.BUTTON_RELEASE)
+```
+
+For an encoder, pass `aitpi.ENCODER_LEFT` or `aitpi.ENCODER_RIGHT` as the third
+argument. The function returns `False` for an unknown ID/name pair and `True`
+when it dispatches the command, even if there is no consumer for that ID.

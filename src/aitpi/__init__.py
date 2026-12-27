@@ -49,6 +49,21 @@ def takeInput(input):
     """
     TerminalKeyInput.takeInput(input)
 
+def executeCommand(commandId, commandName, event=BUTTON_PRESS):
+    """Dispatch one registered command without a hardware or keyboard input.
+
+    Use the same ID type as the registry and pass an explicit direction for
+    an encoder. Return False if the ID and name do not match a command.
+    Otherwise return True after dispatch, even if no user consumer is attached.
+    """
+    command = CommandRegistry.getCommand(commandId, commandName)
+    if command is None:
+        return False
+
+    router.sendMessage(CommandRegistryCommand(
+        commandId, commandName, event, command['input_type']))
+    return True
+
 def addCommandToRegistry(registryFile, command, id, inputType):
     """ Adds a command to the registry
 
